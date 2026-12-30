@@ -1,27 +1,26 @@
 import { Navigation } from "@/components/navigation"
 import { HeroSection } from "@/components/hero-section"
-import { LogoMarquee } from "@/components/logo-marquee"
-import { ServicesSection } from "@/components/services-section"
-import { AboutSection } from "@/components/about-section"
-import { PortfolioSection } from "@/components/portfolio-section"
+import { ProjectsSection } from "@/components/projects-section"
+import { CapabilitiesSection } from "@/components/capabilities-section"
 import { ExperienceSection } from "@/components/experience-section"
-import { TestimonialsSection } from "@/components/testimonials-section"
-import { ArticlesSection } from "@/components/articles-section"
+import { WritingSection } from "@/components/writing-section"
 import { Footer } from "@/components/footer"
+import { getGithubSnapshot } from "@/lib/github"
 
-export default function Home() {
+export default async function Home() {
+  const githubSnapshot = await getGithubSnapshot()
+
   return (
-    <main className="min-h-screen bg-[#FFFFFF]">
+    <div className="min-h-screen bg-background text-foreground">
       <Navigation />
-      <HeroSection />
-      <LogoMarquee />
-      <ServicesSection />
-      <AboutSection />
-      <PortfolioSection />
-      <ExperienceSection />
-      <TestimonialsSection />
-      <ArticlesSection />
+      <main>
+        <HeroSection githubSnapshot={githubSnapshot} />
+        <ProjectsSection />
+        <ExperienceSection />
+        <CapabilitiesSection />
+        <WritingSection />
+      </main>
       <Footer />
-    </main>
+    </div>
   )
 }

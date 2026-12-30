@@ -12,3 +12,6 @@ node_modules
 *.zip
 test_nnpc.jpg
 .venv/
+brag-output/
+.superpowers/
+docs/superpowers/

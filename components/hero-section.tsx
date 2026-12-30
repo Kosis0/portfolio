@@ -1,73 +1,96 @@
-import { MessageSquare, ArrowDown, FolderOpen, Mail, Phone, Github } from "lucide-react"
+import Link from "next/link"
+import { ArrowRight, ArrowUpRight } from "lucide-react"
+import { portfolioData, type GithubSnapshot } from "@/data/portfolio-data"
+import { CopyEmailButton } from "@/components/copy-email-button"
 
-export function HeroSection() {
+interface HeroSectionProps {
+  githubSnapshot: GithubSnapshot
+}
+
+export function HeroSection({ githubSnapshot }: HeroSectionProps) {
+  const { personalInfo, contactInfo } = portfolioData
+
   return (
-    <section id="home" className="container mx-auto px-4 py-12 md:py-20">
-      <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-        <div className="space-y-6">
-          <div className="inline-flex items-center gap-2 bg-[#2F81F7] text-white border-2 border-black px-3.5 py-1 rounded-full font-mono text-xs font-bold shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
-            <span className="w-2 h-2 rounded-full bg-[#10b981] animate-pulse"></span>
-            <span>AVAILABLE FOR ROLES & COLLABORATIONS</span>
-          </div>
+    <section id="top" className="mx-auto max-w-[1120px] px-5 pb-16 pt-14 sm:px-8 md:pb-24 md:pt-24">
+      <div className="max-w-4xl">
+        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-subtle-foreground">
+          {personalInfo.name} · {personalInfo.role}
+        </p>
 
-          <h1 className="text-[38px] leading-[46px] md:text-[64px] font-extrabold md:leading-[74px] text-black">
-            I'm <span className="bg-[#FF6B7A] text-white px-3 py-1 inline-block border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">Kosi Udeh</span>, Full-Stack Developer & Systems Architect from{" "}
-            <span className="bg-[#2F81F7] text-white px-3 py-1 inline-block border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">Nigeria</span>
-          </h1>
+        <h1 className="mt-5 font-serif text-[clamp(2.5rem,6vw,4.75rem)] leading-[1.03] tracking-[-0.02em] text-foreground">
+          Software engineer building across <em className="italic">Rust</em>,{" "}
+          <em className="italic">TypeScript</em>, and <em className="italic">PostgreSQL</em>.
+        </h1>
+      </div>
 
-          <p className="text-[#393939] text-[16px] md:text-[18px] font-medium leading-[28px] md:leading-[32px] max-w-xl">
-            Computer Science Undergraduate at <strong>Afe Babalola University (ABUAD)</strong> & Software Engineering Intern at <strong>Gokly Oil and Gas Services</strong>. Engineering scalable multi-tenant platforms, autonomous multi-agent operating environments, and embedded robotics.
+      {/* Asymmetric 12-column Swiss Editorial Ledger */}
+      <div className="mt-12 grid gap-10 border-t border-border pt-8 lg:grid-cols-12 lg:gap-12">
+        <div className="min-w-0 space-y-5 lg:col-span-7">
+          <p className="max-w-[60ch] text-[15px] leading-[1.75] text-muted-foreground sm:text-base">
+            I&apos;m a Computer Science undergraduate at Afe Babalola University (graduating October 2027), currently leading the 4-developer frontend squad on the NACOS ABUAD Attendance system and interning at Gokly Oil &amp; Gas Services.
+          </p>
+          <p className="max-w-[60ch] text-[15px] leading-[1.75] text-muted-foreground sm:text-base">
+            My work moves comfortably down the stack—from a 7-crate Rust/WASM movement engine with on-device vision (KINESIS v3) to realtime Supabase PostgreSQL ERPs (MONOLITH), multi-tenant commerce (Mercato), and embedded Arduino C++ telemetry.
           </p>
 
-          <div className="flex flex-col sm:flex-row flex-wrap gap-4 pt-2">
-            <a
-              href="#portfolio"
-              className="inline-flex items-center justify-center gap-2 bg-[#2F81F7] text-white border-4 border-black hover:bg-[#2563eb] rounded-xl py-4 px-6 md:py-5 md:px-8 text-base md:text-lg font-bold shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-transform active:translate-x-1 active:translate-y-1"
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-2">
+            <Link
+              href="/resume"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline decoration-accent underline-offset-4 transition-colors hover:text-accent"
             >
-              <FolderOpen className="w-5 h-5" />
-              Explore Engineered Systems
-            </a>
-            <a
-              href="https://github.com/Kosis0"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 bg-white border-4 border-black hover:bg-gray-50 rounded-xl py-4 px-6 md:py-5 md:px-8 text-base md:text-lg font-bold text-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-transform active:translate-x-1 active:translate-y-1"
-            >
-              <Github className="w-5 h-5" />
-              GitHub (@Kosis0) ↗
-            </a>
-            <a
-              href="https://wa.me/2349117950895"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 bg-[#25D366] text-white border-4 border-black hover:bg-[#20bd5a] rounded-xl py-4 px-6 md:py-5 md:px-8 text-base md:text-lg font-bold shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-transform active:translate-x-1 active:translate-y-1"
-            >
-              <MessageSquare className="w-5 h-5" />
-              Chat on WhatsApp
-            </a>
-          </div>
+              <span>Read Resume / CV</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
 
-          <div className="pt-4 flex flex-wrap items-center gap-6 text-sm font-bold text-gray-700">
-            <a href="tel:+2347071070282" className="flex items-center gap-1.5 hover:text-black">
-              <Phone className="w-4 h-4 text-[#2F81F7]" />
-              +234 707 107 0282
-            </a>
-            <a href="mailto:kosiudeh627@gmail.com" className="flex items-center gap-1.5 hover:text-black">
-              <Mail className="w-4 h-4 text-[#FF6B7A]" />
-              kosiudeh627@gmail.com
+            <CopyEmailButton email={contactInfo.email} />
+
+            <a
+              href={contactInfo.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <span>GitHub (@{contactInfo.githubUser})</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           </div>
         </div>
 
-        <div className="flex justify-center md:justify-end">
-          <div className="relative w-full max-w-md aspect-square bg-[#FDB927] border-4 border-black rounded-3xl overflow-hidden shadow-[10px_10px_0px_0px_rgba(0,0,0,1)]">
-            <img
-              src="/images/design-mode/63407fbdc2d4ac5270385fd4_home-he.png"
-              alt="Illustrated character avatar"
-              className="w-full h-full object-cover"
-            />
+        <dl className="min-w-0 divide-y divide-border border-t border-border text-sm lg:col-span-5 lg:border-t-0">
+          <div className="grid grid-cols-[92px_1fr] gap-3 py-3 first:pt-0 sm:grid-cols-[105px_1fr]">
+            <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-subtle-foreground">
+              Currently
+            </dt>
+            <dd className="text-[13px] leading-relaxed text-foreground">
+              Frontend Lead, NACOS ABUAD · SWE Intern, Gokly Oil &amp; Gas
+            </dd>
           </div>
-        </div>
+          <div className="grid grid-cols-[92px_1fr] gap-3 py-3 sm:grid-cols-[105px_1fr]">
+            <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-subtle-foreground">
+              Education
+            </dt>
+            <dd className="text-[13px] leading-relaxed text-foreground">
+              B.Sc. Computer Science, ABUAD · {personalInfo.graduation}
+            </dd>
+          </div>
+          <div className="grid grid-cols-[92px_1fr] gap-3 py-3 sm:grid-cols-[105px_1fr]">
+            <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-subtle-foreground">
+              Open To
+            </dt>
+            <dd className="text-[13px] leading-relaxed text-foreground">
+              Full-Stack, Systems, Frontend &amp; Backend roles (Remote / Hybrid / Relocation)
+            </dd>
+          </div>
+          <div className="grid grid-cols-[92px_1fr] gap-3 py-3 sm:grid-cols-[105px_1fr]">
+            <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-subtle-foreground">
+              GitHub
+            </dt>
+            <dd className="font-mono text-[12px] leading-relaxed text-muted-foreground">
+              {githubSnapshot.publicRepos} public repos · {githubSnapshot.liveDeploymentsCount} live apps · updated{" "}
+              {githubSnapshot.latestPushLabel}
+            </dd>
+          </div>
+        </dl>
       </div>
     </section>
   )
